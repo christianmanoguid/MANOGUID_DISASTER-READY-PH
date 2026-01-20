@@ -1,0 +1,43 @@
+{% extends 'core/base.html' %}
+{% block title %}Guides{% endblock %}
+
+{% block content %}
+<h2>Guides</h2>
+
+<!-- Create Guide Form -->
+<div class="card mb-4">
+    <h5>Create Guide</h5>
+    <form method="POST" enctype="multipart/form-data" action="{% url 'core:guide_create' %}">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <img id="imagePreview" src="#" alt="Image Preview" style="display:none; max-width:200px; margin-bottom:10px;">
+        <button type="submit" class="btn btn-primary">Create</button>
+    </form>
+</div>
+
+<!-- Guide Cards -->
+<div class="guide-cards">
+    {% for guide in guides %}
+        <div class="card">
+            {% if guide.image %}
+                <img src="{{ guide.image.url }}" alt="{{ guide.title }}">
+            {% endif %}
+            <h5>{{ guide.title }}</h5>
+            <p>{{ guide.description }}</p>
+
+            <!-- Edit button for the user who created the guide -->
+            {% if guide.created_by == user %}
+                <a href="{% url 'core:guide_update' guide.id %}" class="btn btn-warning">Edit</a>
+            {% endif %}
+
+            <!-- Delete form -->
+            <form action="{% url 'core:guide_delete' guide.id %}" method="POST" style="display:inline;">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-danger" onclick="return confirm('Are you sure you want to delete this guide?');">Delete</button>
+            </form>
+        </div>
+    {% empty %}
+        <p>No guides yet.</p>
+    {% endfor %}
+</div>
+{% endblock %}

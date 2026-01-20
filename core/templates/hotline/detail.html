@@ -1,0 +1,14 @@
+<h5 class="mt-4">Emergency Contacts</h5>
+
+<ul class="list-group">
+    {% for hotline in disaster.hotlines.all %}
+    <li class="list-group-item d-flex justify-content-between">
+        <span>{{ hotline.name }}</span>
+        <strong>{{ hotline.phone_number }}</strong>
+    </li>
+    {% empty %}
+    <li class="list-group-item text-muted">
+        No contacts available.
+    </li>
+    {% endfor %}
+</ul>

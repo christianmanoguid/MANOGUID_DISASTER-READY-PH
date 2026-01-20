@@ -1,0 +1,83 @@
+{% extends "core/base.html" %}
+{% load static %}
+{% block content %}
+
+<div class="container">
+
+
+<!-- Dashboard Cards -->
+<div class="row mb-4">
+    <div class="col-md-4">
+        <div class="card text-white bg-primary mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Total Disasters</h5>
+                <p class="card-text fs-3">{{ total_disasters }}</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card text-white bg-success mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Total Guides</h5>
+                <p class="card-text fs-3">{{ total_guides }}</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card text-white bg-warning mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Total Hotlines</h5>
+                <p class="card-text fs-3">{{ total_hotlines }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Active Disaster Alerts -->
+{% if active_disasters %}
+    <div class="mb-4">
+        {% for disaster in active_disasters %}
+            <div class="alert alert-danger d-flex justify-content-between align-items-center" role="alert">
+                <div>
+                    <strong>{{ disaster.name }}</strong> is active!
+                    <span class="badge bg-secondary">{{ disaster.category }}</span>
+                </div>
+
+                {% if disaster.contact %}
+                    <div>
+                        📞 <a href="tel:{{ disaster.contact }}">{{ disaster.contact }}</a>
+                    </div>
+                {% endif %}
+            </div>
+        {% endfor %}
+    </div>
+{% endif %}
+
+<!-- Disaster Guides -->
+<h3 class="mb-3">Guides</h3>
+
+<div class="row">
+    {% for guide in guides %}
+        <div class="col-md-4 mb-3">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">{{ guide.title }}</h5>
+                    <p class="card-text">
+                        {{ guide.content|truncatewords:20 }}
+                    </p>
+                    <span class="badge bg-info">
+                        {{ guide.disaster.name }}
+                    </span>
+                </div>
+            </div>
+        </div>
+    {% empty %}
+        <p class="text-muted">No guides available.</p>
+    {% endfor %}
+</div>
+
+
+</div>
+{% endblock %}

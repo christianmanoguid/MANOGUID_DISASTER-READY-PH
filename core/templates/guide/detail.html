@@ -1,0 +1,47 @@
+{% extends "core/base.html" %}
+{% load static %}
+{% block content %}
+<h2>{{ guide.title }}</h2>
+<p>{{ guide.description }}</p>
+
+<hr>
+<h4>Community Posts</h4>
+
+<div id="posts-container">
+    {% for post in posts %}
+        {% include 'community/single_post.html' %}
+    {% empty %}
+        <p>No posts yet. Be the first to share!</p>
+    {% endfor %}
+</div>
+
+<hr>
+<h4>Add a Post</h4>
+<form id="post-form" method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn btn-success">Post</button>
+</form>
+
+<script>
+document.getElementById('post-form').addEventListener('submit', function(e){
+    e.preventDefault();
+    let form = e.target;
+    fetch("", {
+        method: "POST",
+        headers: {
+            "X-Requested-With": "XMLHttpRequest",
+            "X-CSRFToken": form.querySelector('[name=csrfmiddlewaretoken]').value,
+        },
+        body: new FormData(form)
+    }).then(res => res.json()).then(data => {
+        if(data.success){
+            document.getElementById('posts-container').insertAdjacentHTML('afterbegin', data.html);
+            form.reset();
+        } else {
+            alert("Error: " + JSON.stringify(data.errors));
+        }
+    });
+});
+</script>
+{% endblock %}

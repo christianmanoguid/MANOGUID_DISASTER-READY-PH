@@ -1,0 +1,93 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}DisasterReadyPH{% endblock %}</title>
+
+    <!-- Correct static file path -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <nav class="sidebar">
+        <div class="sidebar-header">
+            <a href="{% url 'core:home' %}" class="brand">
+                <h4>DisasterReadyPH</h4>
+            </a>
+            <button id="darkToggle" class="btn btn-light toggle-btn">
+                🌙 Dark Mode
+            </button>
+        </div>
+
+        <ul class="nav flex-column sidebar-nav">
+            <li><a href="{% url 'core:home' %}" class="nav-link {% if request.resolver_match.url_name == 'home' %}active{% endif %}"><i class="bi bi-house-door me-2"></i> Home</a></li>
+            <li><a href="{% url 'core:about' %}" class="nav-link {% if request.resolver_match.url_name == 'about' %}active{% endif %}"><i class="bi bi-info-circle me-2"></i> About</a></li>
+            <li><a href="{% url 'core:contact' %}" class="nav-link {% if request.resolver_match.url_name == 'contact' %}active{% endif %}"><i class="bi bi-envelope me-2"></i> Contact</a></li>
+            <li><a href="{% url 'core:disaster_list' %}" class="nav-link {% if request.resolver_match.url_name == 'disaster_list' %}active{% endif %}"><i class="bi bi-exclamation-triangle me-2"></i> Disasters</a></li>
+            <li><a href="{% url 'core:guide_list' %}" class="nav-link {% if request.resolver_match.url_name == 'guide_list' %}active{% endif %}"><i class="bi bi-book me-2"></i> Guides</a></li>
+            <li><a href="{% url 'core:hotlines' %}" class="nav-link {% if request.resolver_match.url_name == 'hotlines' %}active{% endif %}"><i class="bi bi-telephone me-2"></i> Hotlines</a></li>
+            <li><a href="{% url 'core:checklist_list' %}" class="nav-link {% if request.resolver_match.url_name == 'checklist_list' %}active{% endif %}"><i class="bi bi-card-checklist me-2"></i> Checklist</a></li>
+            <li><a href="{% url 'core:community_list' %}" class="nav-link {% if request.resolver_match.url_name == 'community_list' %}active{% endif %}"><i class="bi bi-people me-2"></i> Community</a></li>
+        </ul>
+
+        <div class="sidebar-footer">
+            {% if request.user.is_authenticated %}
+                <a href="{% url 'core:logout' %}" class="btn btn-outline-danger w-100">Logout</a>
+            {% else %}
+                <a href="{% url 'core:login' %}" class="btn btn-outline-primary w-100 mb-2">Login</a>
+                <a href="{% url 'core:signup' %}" class="btn btn-primary w-100">Sign Up</a>
+            {% endif %}
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <div class="main-content" style="margin-left: 250px;">
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        {% block content %}
+        <!-- Your page content will go here -->
+        {% endblock %}
+    </div>
+
+    <script>
+        // Dark mode toggle
+        const toggle = document.getElementById("darkToggle");
+        if (toggle) {
+            toggle.addEventListener("click", () => {
+                document.body.classList.toggle("dark-mode");
+                localStorage.setItem(
+                    "dark-mode",
+                    document.body.classList.contains("dark-mode")
+                );
+            });
+
+            if (localStorage.getItem("dark-mode") === "true") {
+                document.body.classList.add("dark-mode");
+            }
+        }
+
+
+    document.getElementById("id_image").addEventListener("change", function(event) {
+        var reader = new FileReader();
+        reader.onload = function() {
+            var imagePreview = document.getElementById("imagePreview");
+            imagePreview.src = reader.result;
+            imagePreview.style.display = "block";
+        };
+        reader.readAsDataURL(event.target.files[0]);
+    });
+
+    </script>
+</body>
+</html>

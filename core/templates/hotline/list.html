@@ -1,0 +1,20 @@
+{% extends "core/base.html" %}
+{% load static %}
+{% block content %}
+<div class="container" style="max-width: 700px;">
+    <h2 class="mb-4">Emergency Hotlines</h2>
+
+    <ul class="list-group">
+        {% for hotline in hotlines %}
+            <li class="list-group-item">
+                <strong>{{ hotline.name }}</strong> - {{ hotline.phone_number }}
+                {% if hotline.description %}
+                    <p class="mb-0">{{ hotline.description }}</p>
+                {% endif %}
+            </li>
+        {% empty %}
+            <li class="list-group-item text-muted">No hotlines available.</li>
+        {% endfor %}
+    </ul>
+</div>
+{% endblock %}

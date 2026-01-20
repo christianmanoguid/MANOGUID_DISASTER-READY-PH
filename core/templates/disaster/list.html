@@ -1,0 +1,47 @@
+{% extends 'core/base.html' %}
+{% block title %}Disasters{% endblock %}
+
+{% block content %}
+<h2>Disasters</h2>
+
+<!-- Create Disaster Form -->
+<div class="card mb-4">
+    <h5>Create Disaster</h5>
+
+    <form method="POST" enctype="multipart/form-data" action="{% url 'core:disaster_create' %}">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <img id="imagePreview" src="#" alt="Image Preview" style="display:none; max-width:200px; margin-bottom:10px;">
+        <button type="submit" class="btn btn-primary">Create</button>
+    </form>
+</div>
+
+<!-- Disaster Cards -->
+<div class="disaster-cards">
+    {% for disaster in disasters %}
+        <div class="card">
+            {% if disaster.image %}
+                <img src="{{ disaster.image.url }}" alt="{{ disaster.name }}">
+            {% endif %}
+            <h5>{{ disaster.name }}</h5>
+            <p>{{ disaster.description }}</p>
+
+            <!-- Check if the user is the one who created the disaster -->
+            {% if disaster.created_by == user %}
+                <!-- Edit button -->
+                <a href="{% url 'core:disaster_update' disaster.id %}" class="btn btn-warning">Edit</a>
+            {% endif %}
+
+            <!-- Delete form -->
+            <form action="{% url 'core:disaster_delete' disaster.id %}" method="POST" style="display:inline;">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-delete" onclick="return confirm('Are you sure you want to delete this disaster?');">Delete</button>
+            </form>
+        </div>
+    {% empty %}
+        <p>No disasters yet.</p>
+    {% endfor %}
+</div>
+{% endblock %}
+
+

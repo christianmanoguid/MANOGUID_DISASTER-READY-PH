@@ -1,0 +1,24 @@
+{% extends "core/base.html" %}
+{% load static %}
+{% block content %}
+<div class="container" style="max-width: 700px;">
+    <h2 class="mb-4">Community Posts</h2>
+
+    <form method="post" class="mb-3" action="{% url 'core:community_create' %}">
+        {% csrf_token %}
+        {{ form.content }}
+        <button type="submit" class="btn btn-success mt-2">Post</button>
+    </form>
+
+    <ul class="list-group">
+        {% for post in posts %}
+            <li class="list-group-item">
+                {{ post.content }}
+                <small class="text-muted">by {{ post.user.username }} on {{ post.created_at|date:"M d, Y H:i" }}</small>
+            </li>
+        {% empty %}
+            <li class="list-group-item text-muted">No community posts yet.</li>
+        {% endfor %}
+    </ul>
+</div>
+{% endblock %}

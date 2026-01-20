@@ -1,0 +1,31 @@
+{% extends "core/base.html" %}
+{% load static %}
+{% block content %}
+<div class="mb-3">
+    <h2>{% if form.instance.pk %}Edit Guide{% else %}Add New Guide{% endif %}</h2>
+    <a href="{% url 'guide_list' %}" class="btn btn-secondary btn-sm">Back to List</a>
+</div>
+
+<div class="card p-4 shadow-sm">
+    <form method="post">
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+        <div class="mb-3">
+            {{ form.title.label_tag }}
+            {{ form.title }}
+        </div>
+        <div class="mb-3">
+            {{ form.disaster_type.label_tag }}
+            {{ form.disaster_type }}
+        </div>
+        <div class="mb-3">
+            {{ form.content.label_tag }}
+            <!-- Make textarea bigger -->
+            {{ form.content|add_class:"form-control" }}
+        </div>
+        <button type="submit" class="btn {% if form.instance.pk %}btn-warning{% else %}btn-success{% endif %}">
+            {% if form.instance.pk %}Update{% else %}Save{% endif %}
+        </button>
+    </form>
+</div>
+{% endblock %}

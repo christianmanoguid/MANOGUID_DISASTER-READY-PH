@@ -1,0 +1,18 @@
+{% extends "core/base.html" %}
+{% load static %}
+{% block content %}
+<div class="mb-3">
+    <h2>{% if form.instance.pk %}Edit Hotline{% else %}Add New Hotline{% endif %}</h2>
+    <a href="{% url 'hotline_list' %}" class="btn btn-secondary btn-sm">Back to List</a>
+</div>
+
+<div class="card p-4 shadow-sm">
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn {% if form.instance.pk %}btn-warning{% else %}btn-success{% endif %}">
+            {% if form.instance.pk %}Update{% else %}Save{% endif %}
+        </button>
+    </form>
+</div>
+{% endblock %}
